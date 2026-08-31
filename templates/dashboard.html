@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhishShield — Phishing Detection System</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="shield-icon">🛡️</span>
+        <span>Phish<strong>Shield</strong></span>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="stat-badge critical" title="Critical">🔴 <span id="statCritical">0</span></div>
+        <div class="stat-badge high"     title="High">🟠 <span id="statHigh">0</span></div>
+        <div class="stat-badge medium"   title="Medium">🟡 <span id="statMedium">0</span></div>
+        <div class="stat-badge low"      title="Low">🟢 <span id="statLow">0</span></div>
+        <div class="stat-badge total"    title="Total scans">📊 <span id="statTotal">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCANNER PANEL -->
+    <section class="scanner-panel">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="url">🔗 URL Scanner</button>
+        <button class="tab-btn" data-tab="message">✉️ Message Scanner</button>
+      </div>
+
+      <!-- URL TAB -->
+      <div class="tab-content active" id="tab-url">
+        <div class="input-group">
+          <input type="text" id="urlInput" placeholder="Paste a suspicious URL here…" autocomplete="off" />
+          <button id="analyzeUrl" class="btn-primary">Analyze</button>
+        </div>
+        <div class="example-links">
+          <span>Try:</span>
+          <a class="example" href="#" data-val="http://paypal-secure-login.xyz/account/verify.php">Phishing URL example</a>
+          <a class="example" href="#" data-val="https://github.com/login">Legit URL example</a>
+        </div>
+      </div>
+
+      <!-- MESSAGE TAB -->
+      <div class="tab-content" id="tab-message">
+        <div class="input-group column">
+          <textarea id="messageInput" rows="5" placeholder="Paste a suspicious email or SMS message here…"></textarea>
+          <button id="analyzeMessage" class="btn-primary">Analyze</button>
+        </div>
+        <div class="example-links">
+          <span>Try:</span>
+          <a class="example-msg" href="#" data-val="URGENT: Your account has been suspended due to unusual activity. Verify immediately at http://secure-bank-login.tk/verify or your account will be permanently deleted!">Phishing message</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT CARD -->
+    <section id="resultSection" class="result-section hidden">
+      <div class="result-card" id="resultCard">
+        <div class="result-header">
+          <div>
+            <div class="result-type" id="resultType"></div>
+            <div class="result-target" id="resultTarget"></div>
+          </div>
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreValue">0</span>
+          </div>
+        </div>
+        <div class="risk-bar-wrap">
+          <div class="risk-bar" id="riskBar"></div>
+        </div>
+        <div class="result-level" id="resultLevel"></div>
+        <div class="reasons-title">Detection Reasons</div>
+        <ul class="reasons-list" id="reasonsList"></ul>
+        <div class="recommendations" id="recommendations"></div>
+      </div>
+    </section>
+
+    <!-- ALERTS TABLE -->
+    <section class="alerts-section">
+      <div class="alerts-header">
+        <h2>Threat Alerts</h2>
+        <button id="clearAlerts" class="btn-danger">Clear All</button>
+      </div>
+      <div class="table-wrap">
+        <table id="alertsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Type</th>
+              <th>Target</th>
+              <th>Score</th>
+              <th>Level</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="alertsBody">
+            <tr class="empty-row"><td colspan="6">No alerts yet. Run a scan above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>PhishShield &copy; 2026 — For educational and security research purposes only.</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
